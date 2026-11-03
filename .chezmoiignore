@@ -1,6 +1,5 @@
 .config/tmux/plugins
 .config/theme/backup-*
-.config/theme/gen
 .config/hypr/backups
 README.md
 .config/theme/sddm/background.py
