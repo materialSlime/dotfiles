@@ -28,6 +28,12 @@ hl.window_rule({
 })
 
 hl.layer_rule({
+	name = "Stable launcher menus",
+	match = { namespace = "^worf$" },
+	no_anim = true,
+})
+
+hl.layer_rule({
 	name = "BlurNC",
 	match = {
 		namespace = "swaync-control-center|swaync-notification-window",
@@ -96,3 +102,39 @@ hl.window_rule({
 	},
 	workspace = "6 silent",
 })
+
+-- Zen popups (extension windows, Audible player) open titled "Zen Browser" and get
+-- their real title ~0.6 s later. Static rules like float only run at map time, so
+-- they can't match it. Only windows under 3 s old count, so a tab title can't float
+-- a normal browser window.
+local zen_popup_titles = { "^Audible Cloud Player", "^Extension: ", "^moz%-extension://" }
+local zen_new = {}
+
+local function float_zen_popup(w)
+	if not zen_new[w.address] then
+		return
+	end
+	for _, pattern in ipairs(zen_popup_titles) do
+		if w.title:find(pattern) then
+			zen_new[w.address] = nil
+			hl.dispatch(hl.dsp.window.float({ action = "enable", window = w }))
+			hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700, window = w }))
+			hl.dispatch(hl.dsp.window.center({ window = w }))
+			return
+		end
+	end
+end
+
+hl.on("window.open", function(w)
+	if w.class ~= "zen" then
+		return
+	end
+	local address = w.address
+	zen_new[address] = true
+	hl.timer(function()
+		zen_new[address] = nil
+	end, { timeout = 3000, type = "oneshot" })
+	float_zen_popup(w)
+end)
+
+hl.on("window.title", float_zen_popup)

@@ -41,4 +41,10 @@ hl.config({
 	animations = {
 		enabled = true,
 	},
+	-- No built-in wallpaper/logo: until awww draws, show a plain bg color
+	misc = {
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
+		background_color = c.bg,
+	},
 })
