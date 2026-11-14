@@ -27,15 +27,15 @@ HIDE="<span fgalpha='1'>"                          # drawn, but invisible
 
 case "$1" in
     frame)
-        echo "${HIDE}88</span><span foreground='${primary:-#F75049}' fgalpha='90%' size='130pt'>:</span>${HIDE}88</span>$SPACE<span $MONO font_weight='normal' size='28pt' foreground='${secondary:-#5EF6FF}' fgalpha='35%' rise='112640'>$(date +%S)</span>"
+        echo "<b>${HIDE}88</span><span foreground='${primary:-#F75049}' fgalpha='90%' size='130pt'>:</span>${HIDE}88</span>$SPACE<span $MONO font_weight='normal' size='28pt' foreground='${secondary:-#5EF6FF}' fgalpha='35%' rise='112640'>$(date +%S)</span></b>"
         ;;
     ampm)
-        echo "${HIDE}88<span size='130pt'>:</span>88</span>$SPACE<span $MONO font_weight='normal' size='28pt' foreground='${primary:-#F75049}' fgalpha='70%'>$(date +%p)</span>"
+        echo "<b>${HIDE}88<span size='130pt'>:</span>88</span>$SPACE<span $MONO font_weight='normal' size='28pt' foreground='${primary:-#F75049}' fgalpha='70%'>$(date +%p)</span></b>"
         ;;
     1|2) d=$(date +%I | cut -c"$1")
          [ -n "$2" ] && [ "$d" != "$2" ] && exit 0
-         echo "<span foreground='${accent:-#F3E900}'>$d</span>" ;;
+         echo "<b><span foreground='${accent:-#F3E900}'>$d</span></b>" ;;
     3|4) d=$(date +%M | cut -c"$(( $1 - 2 ))")
          [ -n "$2" ] && [ "$d" != "$2" ] && exit 0
-         echo "<span foreground='${secondary:-#5EF6FF}'>$d</span>" ;;
+         echo "<b><span foreground='${secondary:-#5EF6FF}'>$d</span></b>" ;;
 esac

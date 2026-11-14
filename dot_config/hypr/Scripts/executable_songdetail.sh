@@ -94,16 +94,18 @@ ARTIST=$(playerctl -p "$PLAYER" metadata --format '{{artist}}' 2>/dev/null)
 
 # shorten to N characters with an ellipsis
 short() { local t=$1 n=$2; [ ${#t} -gt "$n" ] && t="${t:0:$((n - 1))}…"; printf '%s' "$t"; }
+# escape for pango markup: hyprlock.conf wraps title and artist in <b>
+esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
 case "$MODE" in
     icon)
         echo "$(get_player_icon "$PLAYER_NAME")  $(get_status_icon)"
         ;;
     title)
-        short "${TITLE:-$(get_player_display_name "$PLAYER_NAME")}" 28; echo
+        { short "${TITLE:-$(get_player_display_name "$PLAYER_NAME")}" 28; echo; } | esc
         ;;
     artist)
-        short "$ARTIST" 30; echo
+        { short "$ARTIST" 30; echo; } | esc
         ;;
     player_name)
         # Prefer the name the player reports itself (MPRIS Identity, e.g. "Chrome");
