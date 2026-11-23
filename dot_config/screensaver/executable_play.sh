@@ -91,6 +91,18 @@ printf '\033]11;rgb:00/00/00\007'
 #   ?25l   = hide text cursor             (cleaner screensaver look)
 printf '\033[?1003h\033[?1006h\033[?25l'
 
+# ── Wait for the window to map and take focus ─────────────────────────
+# The terminal starts this script before its window is mapped/focused
+# (~1s with ghostty). Without this wait the focus check below fails on
+# its first pass, the screensaver exits instantly, its window opening
+# resets hypridle's timers, and lock/suspend never get reached.
+for _ in $(seq 1 50); do
+    screensaver_in_focus && break
+    sleep 0.1
+done
+# Drop any stray input bytes that arrived while mapping
+read -r -t 0.1 -n 10000 _ 2>/dev/null || true
+
 # ── Main loop ─────────────────────────────────────────────────────────
 while true; do
     tte -i "$HOME/.config/screensaver/logo.txt" --random-effect --xterm-colors --no-eol --canvas-width 0 --canvas-height 0 --anchor-text c &
