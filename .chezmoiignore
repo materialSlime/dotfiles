@@ -1,4 +1,5 @@
 .config/tmux/plugins
+.config/wofi
 .config/theme/backup-*
 .config/hypr/backups
 README.md

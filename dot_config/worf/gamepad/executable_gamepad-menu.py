@@ -2,14 +2,14 @@
 """Gamepad front end for control-menu.sh, so the desktop is usable from the couch.
 
   Back + Start (together)   open / close the control menu (from anywhere, even in a game)
-  while a wofi menu is open:
+  while a Worf menu is open:
     D-pad / left stick      arrow keys (held = repeat)
     A                       Enter
     B                       Esc (back / close)
     LB / RB                 previous / next workspace
 
 Hyprland can't bind gamepad buttons (libinput ignores joysticks), so this reads every
-gamepad's /dev/input/eventN directly and types into wofi through a virtual keyboard it
+gamepad's /dev/input/eventN directly and types into Worf through a virtual keyboard it
 creates with /dev/uinput. It never grabs the pads: games and Steam still see every
 press. Outside the menu only the Back+Start chord does anything.
 
@@ -23,7 +23,7 @@ import struct
 import subprocess
 import time
 
-MENU = os.path.expanduser("~/.config/wofi/control-menu/control-menu.sh")
+MENU = os.path.expanduser("~/.config/worf/control-menu/control-menu.sh")
 
 # struct input_event on 64-bit Linux: struct timeval (two longs), u16 type, u16 code, s32 value
 EVENT = struct.Struct("llHHi")
@@ -124,11 +124,11 @@ class Pad:
 
 
 def menu_open():
-	"""True while any wofi runs; the only time buttons become keys."""
+	"""True while any Worf runs; the only time buttons become keys."""
 	for pid in os.listdir("/proc"):
 		if pid.isdigit():
 			try:
-				if open(f"/proc/{pid}/comm").read().strip() == "wofi":
+				if open(f"/proc/{pid}/comm").read().strip() == "worf":
 					return True
 			except OSError:
 				pass

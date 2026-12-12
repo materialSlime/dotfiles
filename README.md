@@ -13,7 +13,7 @@ Every app takes its colors from one palette file, so the whole desktop is recolo
 - [Tools and what they do](#tools-and-what-they-do)
 - [Notes from building it](#notes-from-building-it)
 - [Theme system](#theme-system)
-- [Wofi menus](#wofi-menus)
+- [Worf menus](#worf-menus)
 
 ---
 
@@ -30,9 +30,9 @@ Every app takes its colors from one palette file, so the whole desktop is recolo
 | ![Lock screen](.assets/screenshots/hyprlock.webp) | ![Login screen](.assets/screenshots/sddm.webp) |
 | Also the real login: SDDM autologins, then hyprlock starts first | Same layout as the lock screen |
 
-**wofi menus**
+**Worf menus**
 
-| Control menu · `SUPER + X` | Launcher · `SUPER + Space` | Power menu · `SUPER + ALT + P` |
+| Control menu · `SUPER + X` | Launcher · `SUPER + Space` | Power menu · `SUPER + \` |
 |---|---|---|
 | ![Control menu](.assets/screenshots/control-menu.webp) | ![Launcher](.assets/screenshots/launcher.webp) | ![Power menu](.assets/screenshots/power-menu.webp) |
 
@@ -42,7 +42,7 @@ Every app takes its colors from one palette file, so the whole desktop is recolo
 |---|---|---|
 | ![Control center](.assets/screenshots/control-center.webp) | ![Notifications](.assets/screenshots/notifications.webp) | ![Volume OSD](.assets/screenshots/osd.webp) |
 
-**Wallpaper picker** · `SUPER + SHIFT + W`: a filmstrip of thumbnails cropped to the screen's shape
+**Wallpaper picker** · `SUPER + ;`, then `W`: a filmstrip of thumbnails cropped to the screen's shape
 
 ![Wallpaper picker](.assets/screenshots/wallpaper-picker.webp)
 
@@ -67,6 +67,7 @@ Animated pixel-art loops in the theme palette (640×360 scaled 3× to 1920×1080
 
 ```sh
 chezmoi init --apply materialSlime/dotfiles
+cargo install --locked --version 0.8.0 --root "$HOME/.local" worf-launcher
 ~/.config/theme/install-fonts.sh # fonts: asks "just me" or "all users"
 ~/.config/theme/build            # generate colors for every app
 ~/.config/theme/build --sddm     # optional: login screen theme (sudo)
@@ -77,7 +78,10 @@ chezmoi init --apply materialSlime/dotfiles
 `--user` for `~/.local/share/fonts` or `--system` for `/usr/local/share/fonts`
 (pick system if you use the SDDM theme, so the login screen can see them).
 
-Main packages: `hyprland uwsm hyprlock hypridle awww waybar (or waybar-git) wofi swaync swayosd ghostty tmux starship fastfetch cliphist hyprshot python-pillow`.
+Main packages: `hyprland uwsm hyprlock hypridle awww waybar (or waybar-git) gtk4 gtk4-layer-shell rust pkgconf swaync swayosd ghostty tmux starship fastfetch cliphist hyprshot python-pillow python-gobject ffmpeg`.
+
+The Cargo command installs the upstream Worf 0.8.0 release to `~/.local/bin/worf`.
+It needs a network connection for the source and any uncached Rust dependencies.
 
 > `chezmoi apply` overwrites live files with the repo version. Run `chezmoi diff` first to see what would change.
 
@@ -90,21 +94,21 @@ Main packages: `hyprland uwsm hyprlock hypridle awww waybar (or waybar-git) wofi
 | Keys | Action |
 |---|---|
 | `SUPER + Return` | Terminal |
-| `SUPER + Space` / `SUPER + R` | App launcher / run command |
+| `SUPER + Space` / `SUPER + ;`, then `Space` | App launcher / run command |
 | `SUPER + X` | Control menu |
-| `SUPER + ALT + P` / power key | Power menu |
+| `SUPER + \` / power key | Power menu |
 | `SUPER + Q` | Close window |
 | `SUPER + E` | File manager (nemo) |
 | `SUPER + H/J/K/L` | Move focus |
 | `SUPER + 1…0` / `SUPER + SHIFT + 1…0` | Go to / move window to workspace |
-| `SUPER + V` / `SUPER + SHIFT + V` | Clipboard history / delete entries |
+| `SUPER + V` / `SUPER + ;`, then `Backspace` | Clipboard history / delete entries |
 | `SUPER + N` | Notification center |
 | `SUPER + W` | Toggle waybar |
-| `SUPER + SHIFT + W` | Wallpaper picker |
-| `SUPER + ALT + W` | Next wallpaper |
+| `SUPER + ;`, then `W` | Wallpaper picker |
+| `SUPER + ;`, then `X` | Next wallpaper |
 | `SUPER + C` | Caffeine (block idle/sleep) |
-| `SUPER + ALT + L` | Lock screen |
-| `SUPER + CTRL + B` / `SUPER + CTRL + A` | Bluetooth TUI / audio mixer TUI |
+| `SUPER + ;`, then `L` | Lock screen |
+| `SUPER + ;`, then `B` / `A` | Bluetooth TUI / audio mixer TUI |
 
 The full list is in `.config/hypr/bindings.lua`.
 
@@ -137,7 +141,7 @@ things are set up to make it usable without one.
 
 **Gamepad**
 
-`wofi/gamepad/gamepad-menu.py` turns a controller into a remote for the tiling
+`worf/gamepad/gamepad-menu.py` turns a controller into a remote for the tiling
 desktop, even while a game is running:
 
 | Button | Action |
@@ -164,7 +168,7 @@ make.
 | **hyprlock** | Lock screen and the real login: big clock and password in the center, now playing (with cover art) bottom left, power grid bottom right | `.config/hypr/hyprlock.conf` |
 | **hypridle** | Idle handling: screensaver after 150 s, lock after 152 s, suspend after 700 s. All skipped while "caffeine" is on | `.config/hypr/hypridle.conf` |
 | **Screensaver** | Terminal text-effects animation (`tte`) of the logo; exits on any input | `.config/screensaver/` |
-| **awww** | Animated wallpaper daemon (GIF support, fade transitions) | `.config/wofi/wallpaper/wallpaper.sh` |
+| **awww** | Animated wallpaper daemon (GIF support, fade transitions) | `.config/worf/wallpaper/wallpaper.sh` |
 | **SDDM theme** | Login screen that mirrors the hyprlock layout | `.config/theme/sddm/` |
 
 ### Bar, menus and notifications
@@ -172,7 +176,7 @@ make.
 | Tool | Use | Config |
 |---|---|---|
 | **waybar** | Top bar: control menu, power, clock / year-progress toggle, media, kanji workspaces (一–十), tray drawer, bluetooth, network, audio, caffeine, CPU, memory, battery | `.config/waybar/` |
-| **wofi** | Every menu: app launcher, control menu, power menu, clipboard history and wallpaper picker. See [Wofi menus](#wofi-menus) | `.config/wofi/` |
+| **Worf** | App launcher, control menu, power menu, clipboard history and wallpaper picker. See [Worf menus](#worf-menus) | `.config/worf/` |
 | **swaync** | Notification center with quick toggles (mic mute, game mode, screen record, region screenshot, clipboard, GTK theme), DND, media and volume | `.config/swaync/` |
 | **swayosd** | On-screen display for volume and brightness | `.config/swayosd/` |
 
@@ -210,11 +214,12 @@ most of the bar is custom: seven `custom/*` modules running `clock-manager.sh`,
 `mediaplayer.sh`, `network-status.sh` and `caffeine.sh`, plus a little drawer that
 hides the tray.
 
-**wofi is easy to extend.** All it does is show a list and hand back whatever you
-picked. That turned out to be enough for the app launcher, the control menu, the
-power menu, the clipboard picker and a wallpaper filmstrip with thumbnails. A small
-script even lets a gamepad drive it. Every menu runs as its own wofi with its own
-stylesheet, so tweaking one never breaks another.
+**Why Worf:** Wofi's menus flickered as their height changed to fit the number of
+entries. The window could also flicker when changing the selection or typing and
+clearing a search. I tried Rofi, which filtered smoothly, but reproducing the
+existing SVG-framed design proved difficult. Worf was smoother during selection and
+search while allowing the menus to reuse their GTK CSS and SVG artwork. Disabling
+the compositor animation for its layer stopped the remaining resizing jumps.
 
 **hyprlock alignment was the hardest part.** It has no layout system. Every label,
 image and box is placed on its own with an anchor and a pixel offset, and it can't
@@ -239,7 +244,7 @@ so when I change a color the frames follow.
 **Shell for most things, Python when shell isn't a good fit.** Most of the glue is
 shell, about two dozen scripts. I reached for Python when a job was a bad fit for
 it:
-- The gamepad menu (`wofi/gamepad/gamepad-menu.py`) reads raw `/dev/input` events
+- The gamepad menu (`worf/gamepad/gamepad-menu.py`) reads raw `/dev/input` events
   and fakes key presses through `uinput`. Binary data like that is hard to handle
   in bash, and Python does it with just the standard library.
 - Wallpaper thumbnails and album covers (`wallpaper-thumbs.py`, `cover-frame.py`)
@@ -274,37 +279,43 @@ Running **`~/.config/theme/build`** generates `~/.config/theme/gen/` and reloads
 
 | Generated file | Used by |
 |---|---|
-| `colors.css` | waybar, wofi, swaync, swayosd |
+| `colors.css` | waybar, Worf, swaync, swayosd |
 | `colors.lua` | Hyprland borders (`require("colors")`) |
 | `colors.conf` | hyprlock |
 | `ghostty` | terminal |
 | `gtk3.css`, `gtk4.css` | GTK apps |
 | `zen.css` | Zen browser UI |
 | `sddm.conf` | login screen (`build --sddm`, needs sudo) |
-| `wofi/*.svg`, `waybar/**/*.svg`, `swaync/*.svg` | recolored copies of the frame/panel SVGs |
+| `worf/*.svg`, `waybar/**/*.svg`, `swaync/*.svg` | recolored copies of the frame/panel SVGs |
 | starship palette | patched into `starship.toml` between markers |
 
 To change the look, edit `palette` and run `build`. Don't edit files in `gen/`; they're overwritten on every build.
 
 ---
 
-## Wofi menus
+## Worf menus
 
-wofi runs as a separate process for each menu, and each launcher passes its own `--style`. Files are grouped by menu:
+Worf runs as a separate process for each menu, and each launcher passes its own `--style`. Files are grouped by menu:
 
 ```
-.config/wofi/
-├── config                 shared defaults, read by every wofi launch
+.config/worf/
+├── config                 shared defaults, read by every Worf launch
+├── style.css              shared Worf overrides
+├── launcher.css           app launcher overrides
+├── clipboard.css          clipboard thumbnail spacing
+├── wallpaper.css          wallpaper filmstrip overrides
 ├── shared/
 │   ├── assets/            9-slice frame SVGs (stepped-lip menu frame, input, selected), recolored by theme/build
 │   └── menu.css           style for the control, power and clipboard menus
-├── launcher/style.css     SUPER+Space / SUPER+R
+├── launcher/style.css     app launcher and run-menu style
 ├── control-menu/          control-menu.sh (SUPER+X, waybar 󰍜) and power-menu.sh
-├── clipboard/             clipboard.sh: cliphist picker
+├── clipboard/             clipboard.sh and clipboard.py: cliphist picker
 ├── gamepad/               gamepad-menu.py
 └── wallpaper/             wallpaper.sh, wallpaper-picker.sh, wallpaper-thumbs.py, style.css
 ```
 
 - **Control menu**: every common window/workspace action, usable by mouse or touch (made for Moonlight on a phone). Right-click goes back or closes.
-- **Wallpaper picker**: a single row of thumbnails at the bottom of the screen. Thumbnails are cropped to the monitor's aspect ratio, `h`/`l` or arrows to browse, Enter to apply.
+- **Wallpaper picker**: a single row of thumbnails near the bottom of the screen. Thumbnails are cropped to the monitor's aspect ratio; use the arrows or scroll to browse, Enter to apply.
+- **Clipboard**: text and image entries scroll at a maximum height; screenshot thumbnails are temporary and selecting an image restores its original data.
+- **Sizing**: menus open centered and resize with their search results. The wallpaper filmstrip stays near the bottom.
 - **`wallpaper.sh`**: sets wallpapers through awww with a fade transition, remembers the choice in `~/.local/state/wallpaper/current` and restores it at login. `wallpaper.sh next` goes to the next one.

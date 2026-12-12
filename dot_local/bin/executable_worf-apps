@@ -1,0 +1,51 @@
+#!/usr/bin/python3
+"""Show desktop applications in Worf and launch the choice through UWSM."""
+import argparse
+import subprocess
+from collections import Counter
+
+from gi.repository import Gio
+
+
+def icon_name(app):
+    icon = app.get_icon()
+    if isinstance(icon, Gio.ThemedIcon):
+        names = icon.get_names()
+        return names[0] if names else None
+    if isinstance(icon, Gio.FileIcon):
+        return icon.get_file().get_path()
+    return None
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--style")
+    parser.add_argument("--prompt", default="Open app")
+    args = parser.parse_args()
+
+    apps = [app for app in Gio.AppInfo.get_all() if app.should_show() and app.get_id()]
+    apps.sort(key=lambda app: (app.get_display_name().casefold(), app.get_id()))
+    counts = Counter(app.get_display_name() for app in apps)
+    choices = {}
+    for app in apps:
+        name = app.get_display_name().replace("\n", " ").replace("\r", " ")
+        if counts[app.get_display_name()] > 1:
+            name += f"  ({app.get_id()})"
+        icon = icon_name(app)
+        label = f"img:{icon}:text:{name}" if icon else name
+        choices[label] = app.get_id()
+
+    command = ["/home/neo/.local/bin/worf", "--show", "dmenu", "--prompt", args.prompt]
+    if args.style:
+        command.extend(["--style", args.style])
+    result = subprocess.run(command, input="\n".join(choices) + "\n", text=True, capture_output=True)
+    selected = choices.get(result.stdout.rstrip("\n")) if result.returncode == 0 else None
+    if not selected:
+        return 1
+    subprocess.Popen(["uwsm", "app", "--", selected], stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

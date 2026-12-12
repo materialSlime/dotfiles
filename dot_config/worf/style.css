@@ -1,0 +1,17 @@
+@import url("file:///home/neo/.config/worf/shared/menu.css");
+
+/* Leave enough room for the search field and a wrapped result. */
+#outer-box { min-height: 190px; }
+
+/* GTK's focus outline otherwise draws a second frame over the SVG. */
+#entry, #entry:focus, #entry:selected, #entry:selected:focus,
+#row, #row:focus, #row:selected, #row:selected:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+#entry:selected,
+#entry:selected #text {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}

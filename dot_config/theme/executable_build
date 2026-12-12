@@ -2,7 +2,7 @@
 """Generate every app's color file from ~/.config/theme/palette, then reload apps.
 
 Outputs (all in ~/.config/theme/gen/ unless noted):
-  colors.css     GTK @define-color     -> waybar, wofi, swaync, swayosd
+  colors.css     GTK @define-color     -> waybar, worf, swaync, swayosd
   colors.lua     Lua table             -> hypr/looknfeel.lua
   colors.conf    hyprlang $variables   -> hypr/hyprlock.conf
   colors.sh      shell exports         -> scripts
@@ -21,7 +21,7 @@ Outputs (all in ~/.config/theme/gen/ unless noted):
   zen.css        Zen browser colors    -> <zen profile>/chrome/palette.css (symlink) -> userChrome.css
   starship.toml  palette block rewritten in place between the theme-build markers
   waybar/        recolored copies of ~/.config/waybar/assets/{panels,frames}/*.svg -> waybar/style.css
-  wofi/          recolored copies of ~/.config/wofi/shared/assets/*.svg                  -> wofi/*.css
+  worf/          recolored copies of ~/.config/worf/shared/assets/*.svg                  -> worf/*.css
   swaync/        recolored copies of ~/.config/swaync/assets/*.svg                -> swaync/style.css
                  (sources keep their Inkscape colors; SVG_COLORS maps each one to a palette role)
 
@@ -300,7 +300,7 @@ def gen_zen(p):
     return "\n".join(lines) + "\n"
 
 
-# Colors the waybar/wofi SVGs are drawn with in Inkscape -> what build paints them with.
+# Colors the waybar/worf SVGs are drawn with in Inkscape -> what build paints them with.
 # A role name, or (role, t) = that role mixed t toward bg. Add a line here when an
 # SVG uses a new color; build warns about any it doesn't know and leaves it as is.
 SVG_COLORS = {
@@ -309,9 +309,9 @@ SVG_COLORS = {
     "#682628": ("primary", 0.62),   # tooltip inner fill
     "#522226": ("primary", 0.7),    # memory panel inner fill
     "#000000": None,                # tooltip shadow: keep
-    "#1A1B2E": "surface",           # wofi field/highlight fill
-    "#F3E900": "accent",            # wofi highlight
-    "#5EF6FF": "secondary",         # wofi/swaync frame trace
+    "#1A1B2E": "surface",           # worf field/highlight fill
+    "#F3E900": "accent",            # worf highlight
+    "#5EF6FF": "secondary",         # worf/swaync frame trace
 }
 SVG_COLOR_RE = re.compile(r"((?:fill|stroke|stop-color)\s*(?::|=\s*\")\s*)(#[0-9A-Fa-f]{6})")
 
@@ -320,7 +320,7 @@ SVG_COLOR_RE = re.compile(r"((?:fill|stroke|stop-color)\s*(?::|=\s*\")\s*)(#[0-9
 SVG_DIRS = {
     CONFIG / "waybar" / "assets" / "panels": "waybar/panels",
     CONFIG / "waybar" / "assets" / "frames": "waybar/frames",
-    CONFIG / "wofi" / "shared" / "assets": "wofi",
+    CONFIG / "worf" / "shared" / "assets": "worf",
     CONFIG / "swaync" / "assets": "swaync",
 }
 

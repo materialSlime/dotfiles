@@ -1,9 +1,9 @@
 /* ============================================================
    Swaync Cyberpunk Theme — colors from ~/.config/theme/palette
    Frames are 9-slice SVGs recolored by ~/.config/theme/build:
-     panel   -> ~/.config/wofi/shared/assets/menu.svg   (same frame as the wofi menus)
+     panel   -> ~/.config/worf/shared/assets/menu.svg   (same frame as the worf menus)
      cards   -> ~/.config/swaync/assets/card.svg, card-critical.svg
-     buttons -> ~/.config/wofi/shared/assets/input.svg  (same as the wofi search field)
+     buttons -> ~/.config/worf/shared/assets/input.svg  (same as the worf search field)
    Color rule: red = default, yellow = attention/active, cyan = media.
    ============================================================ */
 @import url("file:///home/neo/.config/theme/gen/colors.css"); /* palette: ~/.config/theme/palette */
@@ -19,10 +19,10 @@
   --hover-transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
   --mpris-album-art-icon-size: 72px;
 
-  --frame-panel: url("file:///home/neo/.config/theme/gen/wofi/menu.svg");
+  --frame-panel: url("file:///home/neo/.config/theme/gen/worf/menu.svg");
   --frame-card: url("file:///home/neo/.config/theme/gen/swaync/card.svg");
   --frame-card-critical: url("file:///home/neo/.config/theme/gen/swaync/card-critical.svg");
-  --frame-button: url("file:///home/neo/.config/theme/gen/wofi/input.svg");
+  --frame-button: url("file:///home/neo/.config/theme/gen/worf/input.svg");
   --frame-button-on: url("file:///home/neo/.config/theme/gen/swaync/button-on.svg");
 
   /* swaync's built-in stylesheet still applies underneath this one and reads these;
@@ -81,7 +81,7 @@ notificationwindow, blankwindow, .blank-window {
 }
 
 /* Chamfered button look, shared by every button in the panel
-   (wofi search-field frame: 10px edges, drawn 1:1) */
+   (worf search-field frame: 10px edges, drawn 1:1) */
 .close-button,
 .widget-title > button,
 .widget-inhibitors > button,
@@ -347,7 +347,7 @@ notificationwindow, blankwindow, .blank-window {
 
 /* ============================================================
    CONTROL CENTER (the panel)
-   Same frame as the wofi menus; 20px edges, left side bigger for the step
+   Same frame as the worf menus; 20px edges, left side bigger for the step
    ============================================================ */
 
 .control-center {

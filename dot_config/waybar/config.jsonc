@@ -24,15 +24,15 @@
   // Touch/mouse control menu (for Moonlight streaming): left = menu, right = app launcher
   "custom/control": {
     "format": "󰍜",
-    "on-click": "/home/neo/.config/wofi/control-menu/control-menu.sh",
-    "on-click-right": "/home/neo/.config/wofi/control-menu/control-menu.sh apps",
-    "on-click-middle": "/home/neo/.config/wofi/control-menu/control-menu.sh windows",
+    "on-click": "/home/neo/.config/worf/control-menu/control-menu.sh",
+    "on-click-right": "/home/neo/.config/worf/control-menu/control-menu.sh apps",
+    "on-click-middle": "/home/neo/.config/worf/control-menu/control-menu.sh windows",
     "tooltip-format": "Control menu · right-click: apps · middle-click: windows",
     "tooltip": true
   },
   "custom/powermenu": {
     "format": "⏻",
-    "on-click": "/home/neo/.config/wofi/control-menu/power-menu.sh",
+    "on-click": "/home/neo/.config/worf/control-menu/power-menu.sh",
     "tooltip": false
   },
   "custom/clock": {

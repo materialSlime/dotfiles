@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-  <!-- "Stepped lip" 9-slice frame for wofi menus and the swaync control center, drawn at
+  <!-- "Stepped lip" 9-slice frame for worf menus and the swaync control center, drawn at
        half size. border-image-slice 40 40 40 88 (top right bottom left), width 20 20 20 44px:
        the left slice is wider so the step in the top edge and the cyan trace fit in it.
        Middle of each edge is a plain line so it stretches cleanly.

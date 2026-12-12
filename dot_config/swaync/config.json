@@ -112,7 +112,7 @@
         },
         {
           "label": "󰅌",
-          "command": "swaync-client -cp >/dev/null; sleep 0.3; ~/.config/wofi/clipboard/clipboard.sh"
+          "command": "swaync-client -cp >/dev/null; sleep 0.3; ~/.config/worf/clipboard/clipboard.sh"
         },
         {
           "label": "󰏘",

@@ -1,0 +1,14 @@
+width = "450"
+height = "75%"
+dynamic_lines = true
+dynamic_lines_limit = true
+lines_additional_space = 85
+lines_size_factor = 1.6
+location = []
+layer = "Overlay"
+sort_order = "Default"
+single_click = true
+no_actions = true
+hide_scroll = true
+insensitive = true
+term = "xdg-terminal-exec"

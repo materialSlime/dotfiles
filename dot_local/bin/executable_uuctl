@@ -1,0 +1,9 @@
+#!/bin/sh
+# UWSM does not yet auto-detect Worf; use it when no menu is specified.
+for arg in "$@"; do
+    case "$arg" in
+        -a|--all) ;;
+        *) exec /usr/bin/uuctl "$@" ;;
+    esac
+done
+exec /usr/bin/uuctl "$@" "$HOME/.local/bin/worf" --show dmenu --prompt

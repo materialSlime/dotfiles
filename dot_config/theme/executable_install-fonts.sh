@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download and install the fonts this setup uses.
 #
-#   Rajdhani                 Google Fonts  (waybar, wofi, hyprlock, SDDM)
+#   Rajdhani                 Google Fonts  (waybar, worf, hyprlock, SDDM)
 #   Noto Sans JP             Google Fonts  (kanji in ghostty, waybar)
 #   JetBrains Mono Nerd Font Nerd Fonts    (terminal, icons everywhere)
 #

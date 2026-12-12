@@ -1,0 +1,14 @@
+@import url("file:///home/neo/.config/worf/wallpaper/style.css");
+
+window { margin-bottom: 72px; }
+
+/* Worf wraps each item in a GTK4 row; keep its theme padding and outline from
+   shifting the thumbnail inside the selection border. */
+#row {
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: none;
+}
