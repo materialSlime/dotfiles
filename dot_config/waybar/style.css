@@ -126,6 +126,16 @@ tooltip label {
 #custom-clock label {
 }
 
+/* Match the workspace labels while keeping the recording dot red. */
+#custom-recording {
+  font-family: "Noto Sans JP";
+  font-size: 14pt;
+  font-weight: bold;
+  color: @primary;
+  text-shadow: 0 0 3px @primary;
+  padding: 0 13px;
+}
+
 /* Media Player */
 /* Short divider on the left edge separates it from the clock; it hides with the
    module when nothing is playing */

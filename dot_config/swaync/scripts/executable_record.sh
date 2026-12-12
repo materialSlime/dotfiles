@@ -7,6 +7,7 @@
 # screensaver, lock or suspend until recording finishes. Explicit sleep still works.
 
 dir="$HOME/Videos/Recordings"
+settings="${XDG_STATE_HOME:-$HOME/.local/state}/screen-recording"
 running() { pgrep -f '^gpu-screen-recorder' >/dev/null; }
 
 if [[ ${1:-} == status ]]; then
@@ -21,11 +22,36 @@ if running; then
 fi
 
 mkdir -p "$dir"
-mon=$(hyprctl activeworkspace -j | jq -r .monitor)
+monitor=$(cat "$settings/monitor" 2>/dev/null)
+fps=$(cat "$settings/fps" 2>/dev/null)
+audio=$(cat "$settings/audio" 2>/dev/null)
+quality=$(cat "$settings/quality" 2>/dev/null)
+case "$fps" in 30|60|120) ;; *) fps=60 ;; esac
+case "$audio" in output|input|both|none) ;; *) audio=output ;; esac
+case "$quality" in medium|high|very_high|ultra) ;; *) quality=very_high ;; esac
+if [[ -z $monitor || $monitor == focused ]]; then
+  mon=$(hyprctl activeworkspace -j | jq -r '.monitor // empty')
+else
+  mon=$monitor
+  if ! hyprctl monitors -j | jq -e --arg name "$mon" 'any(.[]; .name == $name)' >/dev/null; then
+    notify-send -a REC "Recording not started" "Selected monitor $mon is not connected"
+    exit 1
+  fi
+fi
+if [[ -z $mon ]]; then
+  notify-send -a REC "Recording not started" "Could not find the focused monitor"
+  exit 1
+fi
+audio_args=()
+case "$audio" in
+  output) audio_args=(-a default_output) ;;
+  input) audio_args=(-a default_input) ;;
+  both) audio_args=(-a 'default_output|default_input') ;;
+esac
 swaync-client -cp >/dev/null
 sleep 0.4
 setsid -f systemd-inhibit --what=idle --who="Screen recording" \
   --why="Recording in progress" --mode=block \
-  gpu-screen-recorder -w "$mon" -f 60 -a default_output \
+  gpu-screen-recorder -w "$mon" -f "$fps" -q "$quality" "${audio_args[@]}" \
   -o "$dir/rec-$(date +%F_%H-%M-%S).mp4" >/dev/null 2>&1
 notify-send -a "REC" "Recording $mon" "Open the panel and press record again to stop"

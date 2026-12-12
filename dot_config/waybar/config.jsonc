@@ -10,7 +10,7 @@
     "custom/clock",
     "custom/media"
   ],
-  "modules-center": ["hyprland/workspaces"],
+  "modules-center": ["hyprland/workspaces", "custom/recording"],
   "modules-right": [
     "group/tray-expander",
     "custom/network",
@@ -42,6 +42,12 @@
     "signal": 10,
     "return-type": "json",
     "format": "{}"
+  },
+  "custom/recording": {
+    "exec": "pgrep -f '^gpu-screen-recorder' >/dev/null && printf '●\\n' || true",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "Screen recording in progress"
   },
   "custom/caffeine": {
     "exec": "~/.config/waybar/scripts/caffeine.sh",
